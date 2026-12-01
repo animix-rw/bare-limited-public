@@ -1,13 +1,12 @@
 services:
   jobs:
     build: .
-    platform: linux/amd64
     restart: unless-stopped
     env_file:
       - .env
     environment:
-      CHROME_PATH: /opt/chrome/chrome-linux64/chrome
-      CHROMEDRIVER_PATH: /opt/chromedriver/chromedriver-linux64/chromedriver
+      CHROME_PATH: /usr/bin/chromium
+      CHROMEDRIVER_PATH: /usr/bin/chromedriver
       TZ: Etc/UTC
     init: true
     shm_size: 1gb

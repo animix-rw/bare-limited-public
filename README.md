@@ -7,7 +7,7 @@ Procedure:
 
 ## Run the scheduled jobs with Docker
 
-The Docker service runs all three jobs on UTC schedules and restarts automatically after a host reboot. Use an AMD64 OCI Compute instance.
+The Docker service runs all three jobs on UTC schedules and restarts automatically after a host reboot. It supports OCI AMD64 and Ampere ARM64 instances; Docker builds for the host's native architecture.
 
 1. Install Docker Engine and the Docker Compose plugin on the OCI instance.
 2. Clone this repository and enter its directory.
