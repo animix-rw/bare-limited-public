@@ -18,6 +18,9 @@ import os
 import os.path
 import pandas as pd
 
+absolute_path = os.path.dirname(os.path.abspath(__file__))
+download_path = os.path.join(absolute_path, "excel")
+os.makedirs(download_path, exist_ok=True)
 # 1. Add an 'r' before the triple quotes to make it a Raw String
 
 
@@ -27,7 +30,7 @@ options.add_argument("--disable-notifications")
 options.add_argument('--no-sandbox')
 options.add_argument('--verbose')
 options.add_experimental_option("prefs", {
-    "download.default_directory": r"C:\tmp",
+    "download.default_directory": download_path,
     "download.prompt_for_download": False,
     "download.directory_upgrade": True,
     "safebrowsing_for_trusted_sources_enabled": False,
@@ -52,10 +55,6 @@ service = Service(executable_path=chromedriver_path)
 
 #options.binary_location ='.//chrome-win64/chrome.exe'
 #service = Service(executable_path=r'chromedriver-win64.exe')
-
-absolute_path = os.path.dirname(os.path.abspath("__file__"))
-
-
 
 # Google Sheets Creds
 scope = ["https://spreadsheets.google.com/feeds", 'https://www.googleapis.com/auth/spreadsheets',

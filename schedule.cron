@@ -1,0 +1,3 @@
+7,37 * * * * flock -n /tmp/bare-hourly.lock python /app/hourly_action.py
+0 18 * * * flock -n /tmp/bare-daily.lock python /app/daily_action.py
+0 14 1 * * flock -n /tmp/bare-monthly.lock python /app/monthly_action.py
